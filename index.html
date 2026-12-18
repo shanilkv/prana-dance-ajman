@@ -68,6 +68,15 @@ button{background:var(--wine);color:white}button:hover{background:#873848}
 #reviews a{font-size:15px;font-weight:600}#reviews .source{font-size:13px;font-weight:400;color:#74554a}
 #visit iframe{height:290px;margin-bottom:14px}
 @media(max-width:800px){#reviews,#visit{grid-template-columns:minmax(0,1fr)}#visit article{font-size:15px}}
+/* Keep the native date/time control inside its grid track, including iOS Safari. */
+#booking{grid-template-columns:minmax(0,1fr);min-width:0}
+#booking label{min-width:0}
+#booking input[type="datetime-local"]{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:46px}
+#booking input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+@media(max-width:800px){
+  #book{grid-template-columns:minmax(0,1fr)}
+  #booking input[type="datetime-local"]{-webkit-appearance:none;appearance:none}
+}
 </style></head><body>
 <header><a href="#" class="logo"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 55Q11 33 32 7Q53 33 32 55ZM32 55Q5 53 6 27Q28 30 32 55Q59 53 58 27Q36 30 32 55ZM16 30L14 16Q23 19 25 23M48 30L50 16Q41 19 39 23M13 55Q32 63 51 55"/><circle cx="32" cy="34" r="3" fill="currentColor"/></svg><b>Prana<span>Performing Arts</span></b></a><nav><a href="#school">The school</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a consultation ↗</a></header>
 <main>
