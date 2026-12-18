@@ -68,14 +68,22 @@ button{background:var(--wine);color:white}button:hover{background:#873848}
 #reviews a{font-size:15px;font-weight:600}#reviews .source{font-size:13px;font-weight:400;color:#74554a}
 #visit iframe{height:290px;margin-bottom:14px}
 @media(max-width:800px){#reviews,#visit{grid-template-columns:minmax(0,1fr)}#visit article{font-size:15px}}
-/* Keep the native date/time control inside its grid track, including iOS Safari. */
-#booking{grid-template-columns:minmax(0,1fr);min-width:0}
-#booking label{min-width:0}
-#booking input[type="datetime-local"]{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:46px}
-#booking input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+/* Constrain the booking grid and isolate the native iOS date/time control. */
+#book{grid-template-columns:repeat(2,minmax(0,1fr))}
+#book > *,#booking,#booking label{min-width:0;max-width:100%}
+#booking{grid-template-columns:minmax(0,1fr);width:100%}
+#booking input,#booking select{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#booking .slot-field{display:block;min-width:0;max-width:100%}
+#booking input[type="datetime-local"]{min-height:46px}
+#booking input[type="datetime-local"]::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0;min-height:1.2em}
 @media(max-width:800px){
   #book{grid-template-columns:minmax(0,1fr)}
-  #booking input[type="datetime-local"]{-webkit-appearance:none;appearance:none}
+  /* An absolutely sized control cannot expand the label's intrinsic width. */
+  #booking .slot-field{position:relative;width:100%;height:48px;margin-top:5px;border-radius:5px;overflow:hidden}
+  #booking .slot-field:focus-within{outline:3px solid #bf833a;outline-offset:4px}
+  #booking input[type="datetime-local"]{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:100%;margin:0;-webkit-appearance:none;appearance:none}
+  #booking input[type="datetime-local"]:focus-visible{outline:none}
+  #booking input[type="datetime-local"]::-webkit-date-and-time-value{overflow:hidden;text-overflow:ellipsis}
 }
 </style></head><body>
 <header><a href="#" class="logo"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 55Q11 33 32 7Q53 33 32 55ZM32 55Q5 53 6 27Q28 30 32 55Q59 53 58 27Q36 30 32 55ZM16 30L14 16Q23 19 25 23M48 30L50 16Q41 19 39 23M13 55Q32 63 51 55"/><circle cx="32" cy="34" r="3" fill="currentColor"/></svg><b>Prana<span>Performing Arts</span></b></a><nav><a href="#school">The school</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a></nav><a class="btn" href="#book">Book a consultation ↗</a></header>
@@ -92,7 +100,7 @@ button{background:var(--wine);color:white}button:hover{background:#873848}
 </div></div><aside><a href="https://www.instagram.com/prana_performing_arts/" target="_blank" rel="noopener">Follow Prana for event updates ↗</a><a href="https://wa.me/971569676009?text=Hello%20Prana%2C%20could%20you%20share%20your%20upcoming%20event%20dates%20and%20venues%3F">Ask about upcoming events on WhatsApp ↗</a></aside>
 </section>
 <section id="book"><div><small>Ajman &nbsp; / &nbsp; Al Ain</small><h2>Book a<br><em>consultation.</em></h2><p>Choose a preferred time, then send your request on WhatsApp. Your appointment is confirmed when the school replies.</p><a href="tel:+971569676009">Call +971 56 967 6009</a></div>
-<form id="booking"><small>Appointment request</small><label>Your name<input name="person" required maxlength="70" pattern=".*\S.*" autocomplete="name"></label><label>Branch<select name="branch" required><option value="">Choose a branch</option><option>Ajman</option><option>Al Ain</option></select></label><label>Dance experience<select name="level"><option>New to dance</option><option>Some experience</option><option>Experienced dancer</option><option>Booking for my child</option></select></label><label>Preferred date and time (UAE)<input type="datetime-local" name="slot" required></label><button>Continue to WhatsApp &nbsp; ↗</button></form></section>
+<form id="booking"><small>Appointment request</small><label>Your name<input name="person" required maxlength="70" pattern=".*\S.*" autocomplete="name"></label><label>Branch<select name="branch" required><option value="">Choose a branch</option><option>Ajman</option><option>Al Ain</option></select></label><label>Dance experience<select name="level"><option>New to dance</option><option>Some experience</option><option>Experienced dancer</option><option>Booking for my child</option></select></label><label>Preferred date and time (UAE)<span class="slot-field"><input type="datetime-local" name="slot" required></span></label><button>Continue to WhatsApp &nbsp; ↗</button></form></section>
 <section id="reviews"><div class="wide"><small>Google reviews</small><h2>Our <em>community</em></h2></div>
 <article><h3>Ajman</h3><strong>5.0 <span aria-label="5 out of 5 stars">★★★★★</span></strong><p>7 Google reviews · 26 April 2026<br><a class="source" href="https://localdanceschools.com/united-arab-emirates/ajman/prana-performing-arts-ajman-branch">Snapshot from LocalDanceSchools</a></p><a href="https://share.google/V5ueTt1MslCyAY4Ie" target="_blank" rel="noopener">Read current reviews on Google ↗</a></article><article><h3>Al Ain</h3><strong>5.0 <span aria-label="5 out of 5 stars">★★★★★</span></strong><p>6 Google reviews · 7 June 2026<br><a class="source" href="https://localdanceschools.com/united-arab-emirates/al-ain/prana-performing-arts">Snapshot from LocalDanceSchools</a></p><a href="https://www.google.com/maps/search/?api=1&amp;query=Prana+Performing+Arts+Al+Ain" target="_blank" rel="noopener">Read current reviews on Google ↗</a></article>
 </section>
