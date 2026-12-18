@@ -1,1 +1,1 @@
-{"hosting":{"public":".","ignore":["firebase.json","**/.*","**/node_modules/**","README.md","*.log","*.zip","*.ps1"]}}
+{"hosting":{"public":"public"}}

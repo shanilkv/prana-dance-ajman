@@ -1,3 +1,3 @@
-# Prana Dance School website
+# Prana Performing Arts — Ajman Branch
 
-Open index.html in a browser. This standalone coming-soon page uses inline CSS and SVG. No build step or dependencies are required.
+Edit index.html for GitHub Pages and copy it to public/index.html before deploying Firebase Hosting with npx firebase-tools deploy --only hosting --project prana-dance-ajman.
